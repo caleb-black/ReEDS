@@ -1398,10 +1398,12 @@ $offempty
 
 $onempty
 parameter forced_retirements(i,st) "--integer-- year in which to force retirements of certain techs by state"
+          forced_retirements_r(i,r) "--integer-- year in which to force retirements of certain techs by region"
 /
 $offlisting
 $ondelim
 $include inputs_case%ds%forced_retirements.csv
+$include inputs_case%ds%forced_retirements_r.csv
 $offdelim
 $onlisting
 / ;
@@ -1409,10 +1411,32 @@ $offempty
 
 set forced_retire(i,r,t) ;
 
+* State-based retirement rule
 forced_retire(i,r,t)$[sum{st$r_st(r,st), (yeart(t)>=forced_retirements(i,st))$forced_retirements(i,st) }] = yes ;
-* If the technology you would upgrade to is part of forced_retire, then include the
-* upgrade tech in forced_retire
+
+* Region-specific retirement rule
+forced_retire(i,r,t)$[(yeart(t)>=forced_retirements_r(i,r))$forced_retirements_r(i,r)] = yes ;
+
+* If the technology you would upgrade to is part of forced_retire, then include the upgrade tech too
 forced_retire(i,r,t)$[upgrade(i)$(sum{ii$upgrade_to(i,ii), forced_retire(ii,r,t) })] = yes ;
+
+* $onempty
+* parameter forced_retirements(i,st) "--integer-- year in which to force retirements of certain techs by state"
+* /
+* $offlisting
+* $ondelim
+* $include inputs_case%ds%forced_retirements.csv
+* $offdelim
+* $onlisting
+* / ;
+* $offempty
+
+* set forced_retire(i,r,t) ;
+
+* forced_retire(i,r,t)$[sum{st$r_st(r,st), (yeart(t)>=forced_retirements(i,st))$forced_retirements(i,st) }] = yes ;
+* * If the technology you would upgrade to is part of forced_retire, then include the
+* * upgrade tech in forced_retire
+* forced_retire(i,r,t)$[upgrade(i)$(sum{ii$upgrade_to(i,ii), forced_retire(ii,r,t) })] = yes ;
 
 *created by reeds/input_processing/writehintage.py
 table hintage_data(i,v,r,allt,hintage_char) "table of existing unit characteristics"

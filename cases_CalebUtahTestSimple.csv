@@ -1,0 +1,8 @@
+,Default Value,UT_Only_control,UT_Only_Test
+ignore,1,,
+endyear,,2035,2035
+GSw_Region,,st/UT,st/UT
+GSw_ZoneSet,,UTcounty,UTcounty
+GSw_GasCurve,,2,2
+unitdata,,EIA-NEMS,EIA-NEMS_1.0GNucUT
+GSw_Clean_Air_Act,0,0,0
